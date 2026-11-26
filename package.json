@@ -1,0 +1,19 @@
+{
+  "name": "passpay-case-study",
+  "private": true,
+  "description": "Estudo independente de Product Design & Engineering sobre a experiência PassPay.",
+  "scripts": {
+    "icons": "node scripts/build-icons.mjs",
+    "css": "tailwindcss -i src/tailwind.css -o css/tailwind.css --minify",
+    "css:watch": "tailwindcss -i src/tailwind.css -o css/tailwind.css --watch",
+    "build": "npm run icons && npm run css",
+    "serve": "python3 -m http.server 4173"
+  },
+  "devDependencies": {
+    "@fontsource-variable/geist-mono": "^5.3.0",
+    "@fontsource-variable/instrument-sans": "^5.3.0",
+    "@tailwindcss/cli": "^4.3.5",
+    "lucide-static": "^1.81.0",
+    "tailwindcss": "^4.3.5"
+  }
+}

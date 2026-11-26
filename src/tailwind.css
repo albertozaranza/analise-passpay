@@ -1,0 +1,29 @@
+@import "tailwindcss" source(none);
+@source "../index.html";
+@source "../js";
+
+/* static: as folhas em css/ usam estas variáveis fora do Tailwind */
+@theme static {
+  --font-sans: "Instrument Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
+
+  --color-paper: #f6f6f3;
+  --color-surface: #ffffff;
+  --color-ink: #0c0f17;
+  --color-ink-2: #3d4354;
+  --color-muted: #5b6172;
+  --color-line: #e2e1dc;
+  --color-line-2: #cfcec7;
+  --color-brand: #2436d9;
+  --color-brand-strong: #1a28ab;
+  --color-brand-soft: #eceefd;
+  --color-brand-on-dark: #9aa6ff;
+  --color-night: #0b0d16;
+  --color-night-2: #141726;
+  --color-positive: #0b7342;
+  --color-positive-soft: #e3f4ea;
+  --color-warning: #855400;
+  --color-warning-soft: #fdf0d3;
+  --color-negative: #a9231c;
+  --color-negative-soft: #fcebe9;
+}

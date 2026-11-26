@@ -1,0 +1,794 @@
+<!doctype html>
+<html lang="pt-BR" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PassPay — Estudo de Product Design &amp; Engineering</title>
+  <meta name="description" content="Estudo independente de UX/UI e engenharia de produto sobre a experiência financeira do PassPay: análise, benchmark, priorização, protótipo funcional e plano de validação.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#f6f6f3">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="PassPay — Estudo de Product Design &amp; Engineering">
+  <meta property="og:description" content="Análise independente com protótipo funcional. Dados fictícios.">
+  <meta property="og:url" content="https://albertozaranza.github.io/analise-passpay/">
+  <meta property="og:image" content="https://albertozaranza.github.io/analise-passpay/assets/images/og.png">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/instrument-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/tailwind.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/prototype.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script>document.documentElement.classList.replace('no-js', 'js');</script>
+</head>
+
+<body class="bg-paper text-ink font-sans antialiased">
+  <a href="#conteudo" class="skip-link">Pular para o conteúdo</a>
+
+  <!-- Navegação -->
+  <header class="topbar" id="topbar">
+    <div class="shell flex h-16 items-center justify-between gap-4">
+      <a href="#topo" class="flex items-center gap-2.5 text-[15px] font-semibold tracking-tight">
+        <span class="brand-mark" aria-hidden="true"></span>
+        PassPay <span class="hidden font-normal text-muted sm:inline">· estudo de caso</span>
+      </a>
+      <button type="button" class="menu-button xl:hidden" id="menu-button" aria-expanded="false" aria-controls="site-nav">
+        <span id="menu-current">Índice</span><i data-icon="chevron-down"></i>
+      </button>
+      <nav id="site-nav" class="site-nav" aria-label="Seções do estudo">
+        <a href="#contexto"><b>02</b>Contexto</a>
+        <a href="#problema"><b>03</b>Problema</a>
+        <a href="#analise"><b>04</b>Análise</a>
+        <a href="#benchmark"><b>05</b>Benchmark</a>
+        <a href="#priorizacao"><b>06</b>Prioridades</a>
+        <a href="#design"><b>07</b>Design</a>
+        <a href="#prototipo" class="nav-highlight"><b>08</b>Protótipo</a>
+        <a href="#metricas"><b>09</b>Métricas</a>
+        <a href="#tecnica"><b>10</b>Técnica</a>
+        <a href="#conclusao"><b>11</b>Conclusão</a>
+      </nav>
+    </div>
+    <div class="progress" aria-hidden="true"><span id="progress-bar"></span></div>
+  </header>
+
+  <noscript><p class="noscript">Este estudo usa JavaScript para montar a análise visual e o protótipo. Ative-o para ver o conteúdo completo.</p></noscript>
+
+  <main id="conteudo">
+
+    <!-- 01 · Hero -->
+    <section id="topo" class="hero" aria-labelledby="hero-title">
+      <div class="shell grid items-center gap-14 lg:grid-cols-12 lg:gap-8">
+        <div class="lg:col-span-6" data-reveal>
+          <ul class="flex flex-wrap gap-2" aria-label="Sobre o estudo">
+            <li class="tag tag--brand">UX/UI + Product Engineering</li>
+            <li class="tag">Estudo independente</li>
+          </ul>
+          <h1 id="hero-title" class="mt-7 text-[clamp(2.5rem,5.6vw,4.6rem)] font-semibold leading-[1.02] tracking-[-0.04em] text-balance">
+            Repensando a experiência financeira de quem <em class="not-italic text-brand">movimenta o turismo.</em>
+          </h1>
+          <p class="mt-6 max-w-xl text-lg leading-relaxed text-ink-2">Uma análise independente da experiência PassPay, explorando oportunidades de usabilidade, hierarquia visual e eficiência operacional.</p>
+          <div class="mt-9 flex flex-wrap gap-3">
+            <a href="#prototipo" class="btn btn--primary">Explorar o protótipo <i data-icon="arrow-right"></i></a>
+            <a href="#contexto" class="btn btn--ghost">Navegar pela análise <i data-icon="arrow-down"></i></a>
+          </div>
+          <dl class="meta-row">
+            <div><dt>Data</dt><dd><time datetime="2026-11">Novembro de 2026</time></dd></div>
+            <div><dt>Leitura</dt><dd id="reading-time">≈ 15 minutos</dd></div>
+            <div><dt>Formato</dt><dd>Case interativo</dd></div>
+          </dl>
+        </div>
+
+        <figure class="hero-stage lg:col-span-6" data-reveal>
+          <div class="hero-phone hero-phone--a"><div class="phone-shot" data-screen="a"></div><span class="hero-label">Analisada · Tela A</span></div>
+          <div class="hero-phone hero-phone--p">
+            <div class="fit" data-fit="414x868"><div class="device device--static" inert><div class="device-screen" id="hero-proposal"></div></div></div>
+            <span class="hero-label hero-label--brand">Proposta</span>
+          </div>
+          <div class="hero-phone hero-phone--b"><div class="phone-shot" data-screen="b"></div><span class="hero-label">Analisada · Tela B</span></div>
+          <figcaption class="sr-only">Composição com as duas telas analisadas, reconstruídas com dados fictícios, e a proposta ao centro.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 02 · Contexto -->
+    <section id="contexto" class="section" aria-labelledby="contexto-title">
+      <div class="shell">
+        <header class="section-head" data-reveal>
+          <p class="eyebrow"><span>02</span>Product Context</p>
+          <h2 id="contexto-title" class="h2">Dinheiro é a parte da viagem que a agência não pode errar.</h2>
+          <p class="lede">A PassHub é uma plataforma B2B de tecnologia para agências de viagens. O PassPay é a conta digital desse ecossistema.</p>
+        </header>
+
+        <figure class="ecosystem mt-14" data-reveal aria-label="Ecossistema PassHub">
+          <div class="eco-root">
+            <span class="eco-kicker">Plataforma B2B</span>
+            <strong>PassHub</strong>
+            <span>Web + aplicativo mobile</span>
+          </div>
+          <div class="eco-branches">
+            <article class="eco-card">
+              <i data-icon="plane"></i>
+              <h3>Vendas</h3>
+              <p>Passagens aéreas, hotéis, ônibus, carros e seguros.</p>
+            </article>
+            <article class="eco-card eco-card--focus">
+              <i data-icon="wallet"></i>
+              <h3>PassPay <span class="tag tag--brand">Foco do estudo</span></h3>
+              <p>Conta digital para agências: gerenciar o dinheiro, receber pagamentos e transferir.</p>
+            </article>
+            <article class="eco-card">
+              <i data-icon="send"></i>
+              <h3>Kevinho</h3>
+              <p>Inteligência artificial que auxilia agentes de viagem pelo WhatsApp.</p>
+            </article>
+          </div>
+        </figure>
+
+        <div class="mt-14 grid gap-px overflow-hidden rounded-3xl border border-line bg-line md:grid-cols-3">
+          <article class="fact" data-reveal>
+            <span class="source-tag">Documentado no briefing</span>
+            <h3>Quem utiliza</h3>
+            <p>O público principal desta análise é o <strong>agente de viagens</strong> e a pessoa <strong>responsável pelo financeiro</strong> da agência.</p>
+          </article>
+          <article class="fact" data-reveal>
+            <span class="source-tag">Documentado no briefing</span>
+            <h3>O que resolve</h3>
+            <p>Reúne, em uma conta da própria agência, a gestão do dinheiro, o recebimento de pagamentos e as transferências.</p>
+          </article>
+          <article class="fact" data-reveal>
+            <span class="source-tag source-tag--read">Leitura do autor</span>
+            <h3>Por que a experiência importa</h3>
+            <p>Quem opera uma agência tende a decidir com o cliente esperando e prazos de fornecedores correndo. Dúvida sobre saldo ou destino vira atraso, retrabalho ou erro.</p>
+          </article>
+        </div>
+        <p class="footnote">Este estudo não presume funcionalidades além das descritas no briefing e das visíveis nas duas capturas. O que for proposta ou hipótese está identificado.</p>
+      </div>
+    </section>
+
+    <!-- 03 · Problema -->
+    <section id="problema" class="section section--alt" aria-labelledby="problema-title">
+      <div class="shell">
+        <header class="section-head" data-reveal>
+          <p class="eyebrow"><span>03</span>Problem Space</p>
+          <h2 id="problema-title" class="question">Como tornar a gestão financeira de uma agência mais <em>clara</em>, <em>rápida</em> e <em>previsível</em>?</h2>
+        </header>
+
+        <div class="mt-16" data-reveal>
+          <h3 class="h3">Jornada hipotética do dinheiro na agência</h3>
+          <p class="sub">Cinco momentos e a pergunta que a interface precisa responder em cada um.</p>
+          <ol class="journey" id="journey"></ol>
+        </div>
+
+        <div class="mt-16 grid gap-5 md:grid-cols-2" data-reveal>
+          <article class="card">
+            <span class="source-tag source-tag--hypo">Perfil hipotético</span>
+            <h3 class="card-title"><i data-icon="user-round"></i>Agente de viagens</h3>
+            <p>Atende, vende e cobra. <strong>Hipótese de tarefas frequentes:</strong> copiar a chave Pix, confirmar se um pagamento entrou e ocultar valores perto de clientes.</p>
+          </article>
+          <article class="card">
+            <span class="source-tag source-tag--hypo">Perfil hipotético</span>
+            <h3 class="card-title"><i data-icon="landmark"></i>Responsável financeiro</h3>
+            <p>Cuida do caixa. <strong>Hipótese de tarefas frequentes:</strong> consultar disponível e a receber, transferir a fornecedores, conferir lançamentos e comprovantes.</p>
+          </article>
+        </div>
+
+        <div class="mt-16">
+          <div class="flex flex-wrap items-end justify-between gap-3" data-reveal>
+            <div><h3 class="h3">Seis hipóteses de partida</h3><p class="sub">Orientam a análise e o plano de testes.</p></div>
+            <span class="tag tag--warn"><i data-icon="flask-conical"></i>Nenhuma validada com usuários reais</span>
+          </div>
+          <div class="mt-7 grid gap-4 md:grid-cols-2 xl:grid-cols-3" id="hypotheses"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 · Análise -->
+    <section id="analise" class="section" aria-labelledby="analise-title">
+      <div class="shell">
+        <header class="section-head" data-reveal>
+          <p class="eyebrow"><span>04</span>Current Experience Analysis</p>
+          <h2 id="analise-title" class="h2">Duas interfaces para o mesmo trabalho.</h2>
+          <p class="lede">A análise se limita ao que é visível em duas capturas. Não há informação sobre qual é anterior ou posterior, e nada aqui presume essa ordem.</p>
+        </header>
+
+        <div class="notice mt-8" data-reveal><i data-icon="shield-check"></i><p><strong>Privacidade.</strong> As telas abaixo são reconstruções vetoriais na grade original (735 × 1600). Valores, chave Pix e avatar são fictícios, com o mesmo saldo nas duas; as capturas originais não são publicadas.</p></div>
+
+        <!-- visão comparativa -->
+        <div class="compare mt-14" data-reveal>
+          <figure class="compare-phone">
+            <div class="phone-shot" data-screen="a"></div>
+            <figcaption><strong>Tela A</strong>PassPay integrado à Home</figcaption>
+          </figure>
+          <figure class="compare-phone">
+            <div class="phone-shot" data-screen="b"></div>
+            <figcaption><strong>Tela B</strong>PassPay em experiência dedicada</figcaption>
+          </figure>
+          <div class="compare-table">
+            <table class="data-table data-table--stack">
+              <caption class="sr-only">Comparação entre a Tela A e a Tela B em oito dimensões</caption>
+              <thead><tr><th scope="col">Dimensão</th><th scope="col">Tela A</th><th scope="col">Tela B</th></tr></thead>
+              <tbody id="comparison"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- análise anotada -->
+        <div class="mt-24" id="anotacoes">
+          <div data-reveal>
+            <h3 class="h3">Análise anotada</h3>
+            <p class="sub">Toque em um marcador ou em um cartão para conectar a evidência à tela. Cada ponto separa o que foi <strong>observado</strong>, a <strong>hipótese</strong> de usabilidade, a <strong>oportunidade</strong> e o <strong>impacto</strong> potencial.</p>
+          </div>
+          <div class="analysis-toolbar">
+            <div class="segmented" role="tablist" aria-label="Tela analisada" id="screen-tabs">
+              <button type="button" role="tab" id="tab-a" aria-controls="analysis-panel" aria-selected="true" data-screen-tab="a">Tela A <span>Home</span></button>
+              <button type="button" role="tab" id="tab-b" aria-controls="analysis-panel" aria-selected="false" data-screen-tab="b" tabindex="-1">Tela B <span>Dedicada</span></button>
+            </div>
+            <div class="filter-row" role="group" aria-label="Filtrar pontos por dimensão" id="dim-filters"></div>
+          </div>
+          <div class="analysis" id="analysis-panel" role="tabpanel" aria-labelledby="tab-a">
+            <div class="analysis-visual">
+              <div class="phone-shot phone-shot--annotated" id="annotated-screen"></div>
+              <p class="analysis-caption" id="analysis-caption"></p>
+            </div>
+            <div>
+              <div class="works">
+                <h4><i data-icon="circle-check"></i>O que funciona bem</h4>
+                <ul id="works-list"></ul>
+              </div>
+              <h4 class="points-title">Problemas, hipóteses e oportunidades <span id="points-count" aria-live="polite"></span></h4>
+              <ol class="points" id="points-list"></ol>
+            </div>
+          </div>
+        </div>
+
+        <!-- evidências medidas -->
+        <div class="mt-24 grid gap-5 lg:grid-cols-2">
+          <article class="card card--lg" data-reveal>
+            <h3 class="h3">Aproveitamento vertical</h3>
+            <p class="sub">Altura medida em cada captura, em % da tela. A faixa escura é o espaço entregue ao histórico.</p>
+            <div id="vertical-chart" class="mt-7"></div>
+          </article>
+          <article class="card card--lg" data-reveal>
+            <h3 class="h3">Contraste amostrado</h3>
+            <p class="sub">Razões aproximadas, lidas nos pixels das capturas. Referência WCAG 2.2: 4,5:1 para texto comum e 3:1 para ícones de controles.</p>
+            <div class="table-scroll mt-5" tabindex="0" role="region" aria-label="Tabela de contraste amostrado">
+              <table class="data-table data-table--compact">
+                <thead><tr><th scope="col">Tela</th><th scope="col">Elemento</th><th scope="col">Razão</th><th scope="col">Resultado</th></tr></thead>
+                <tbody id="contrast-table"></tbody>
+              </table>
+            </div>
+            <p class="footnote">Compressão de imagem e suavização de fonte afetam a leitura. Confirmar nos tokens do código-fonte.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 · Benchmark -->
+    <section id="benchmark" class="section section--alt" aria-labelledby="benchmark-title">
+      <div class="shell">
+        <header class="section-head" data-reveal>
+          <p class="eyebrow"><span>05</span>Benchmark</p>
+          <h2 id="benchmark-title" class="h2">Princípios para aprender, não telas para copiar.</h2>
+          <p class="lede">Nubank, Inter e Wise, em cinco critérios. As colunas externas vêm de fontes públicas numeradas; a última traz somente o observado nas capturas do PassPay.</p>
+        </header>
+
+        <div class="mt-12" data-reveal>
+          <table class="data-table data-table--stack bench">
+            <caption class="sr-only">Comparação de padrões entre Nubank, Inter, Wise e PassPay</caption>
+            <thead><tr><th scope="col">Critério</th><th scope="col">Nubank</th><th scope="col">Inter</th><th scope="col">Wise</th><th scope="col" class="own">PassPay · observado</th></tr></thead>
+            <tbody id="benchmark-table"></tbody>
+          </table>
+        </div>
+        <p class="footnote">Consulta em 26/11/2026. Algumas fontes são de 2021–2022 e descrevem versões que podem ter mudado; os aplicativos não foram testados diretamente. Pelo mesmo motivo, ausência de menção não significa ausência da função.</p>
+
+        <div class="mt-16" data-reveal>
+          <h3 class="h3">Do padrão ao princípio</h3>
+          <p class="sub">Esquemas abstratos, desenhados para este estudo. Não reproduzem nenhuma interface.</p>
+          <div class="patterns" id="patterns"></div>
+        </div>
+
+        <div class="mt-16" data-reveal>
+          <h3 class="h3">Tradução para o contexto B2B</h3>
+          <div class="b2b mt-6" id="b2b"></div>
+        </div>
+
+        <details class="sources mt-10">
+          <summary>Fontes consultadas (10)</summary>
+          <ol id="sources"></ol>
+        </details>
+      </div>
+    </section>
+
+    <!-- 06 · Priorização -->
+    <section id="priorizacao" class="section" aria-labelledby="priorizacao-title">
+      <div class="shell">
+        <header class="section-head" data-reveal>
+          <p class="eyebrow"><span>06</span>Opportunities &amp; Prioritization</p>
+          <h2 id="priorizacao-title" class="h2">Primeiro, o atrito das tarefas de todo dia.</h2>
+          <p class="lede">Doze oportunidades, avaliadas de 1 a 5 em impacto para o usuário, impacto para o negócio e esforço. São estimativas heurísticas para abrir a conversa com o time, não medições.</p>
+        </header>
+
+        <div class="priority mt-12">
+          <div class="card card--lg" data-reveal>
+            <div class="weight">
+              <label for="weight">Peso no impacto</label>
+              <div class="weight-row">
+                <span>Usuário <b id="weight-user">60%</b></span>
+                <input type="range" id="weight" min="0" max="100" step="10" value="60" aria-describedby="weight-help">
+                <span>Negócio <b id="weight-biz">40%</b></span>
+              </div>
+              <p id="weight-help">Mova para ver como a matriz e a ordem respondem à estratégia.</p>
+            </div>
+            <div class="matrix-wrap">
+              <span class="matrix-y">Impacto →</span>
+              <div class="matrix" id="matrix">
+                <span class="quad quad--tl">Ganhos rápidos</span>
+                <span class="quad quad--tr">Apostas estratégicas</span>
+                <span class="quad quad--bl">Incrementos</span>
+                <span class="quad quad--br">Reavaliar</span>
+              </div>
+              <span class="matrix-x">Esforço →</span>
+            </div>
+            <ul class="legend">
+              <li><span class="dot dot--1"></span>Onda 1</li>
+              <li><span class="dot dot--2"></span>Onda 2</li>
+              <li><span class="dot dot--3"></span>Onda 3</li>
+            </ul>
+            <p class="matrix-detail" id="matrix-detail" aria-live="polite">Passe o cursor ou toque em um ponto para ver o detalhe.</p>
+          </div>
+
+          <div class="card card--lg" data-reveal>
+            <div class="table-scroll" tabindex="0" role="region" aria-label="Tabela de priorização">
+              <table class="data-table data-table--compact priority-table">
+                <caption class="sr-only">Oportunidades ordenadas por impacto ponderado dividido por esforço</caption>
+                <thead><tr>
+                  <th scope="col">ID</th><th scope="col">Oportunidade</th>
+                  <th scope="col" title="Impacto para o usuário">Usu.</th>
+                  <th scope="col" title="Impacto para o negócio">Neg.</th>
+                  <th scope="col" title="Esforço">Esf.</th>
+                  <th scope="col" title="Impacto ponderado dividido pelo esforço">Índice</th>
+                </tr></thead>
+                <tbody id="priority-table"></tbody>
+              </table>
+            </div>
+            <p class="footnote">Índice = impacto ponderado ÷ esforço. A onda também considera dependências e a frequência presumida da tarefa, por isso não segue apenas o índice.</p>
+          </div>
+        </div>
+        <div class="mt-5 grid gap-4 md:grid-cols-3" id="waves" data-reveal></div>
+      </div>
+    </section>
+
+    <!-- 07 · Design -->
+    <section id="design" class="section section--alt" aria-labelledby="design-title">
+      <div class="shell">
+        <header class="section-head" data-reveal>
+          <p class="eyebrow"><span>07</span>Design Decisions</p>
+          <h2 id="design-title" class="h2">Direção: clareza operacional.</h2>
+          <p class="lede">Uma interface calma em que a cor tem função, cada valor tem nome e cada ação mostra sua consequência.</p>
+        </header>
+
+        <ol class="principles mt-12" data-reveal>
+          <li><b>01</b><strong>Um número principal</strong><span>O disponível lidera; o restante apoia.</span></li>
+          <li><b>02</b><strong>Consequência antes da ação</strong><span>Destino, valor e saldo após, antes de confirmar.</span></li>
+          <li><b>03</b><strong>Toda linha identificável</strong><span>Quem, quanto, quando e em que situação.</span></li>
+          <li><b>04</b><strong>Nunca inventar um estado</strong><span>Sem saldo confirmado, não se mostra “R$ 0,00”.</span></li>
+        </ol>
+
+        <div class="mt-14">
+          <h3 class="h3" data-reveal>Sete decisões, rastreáveis até a evidência</h3>
+          <div class="mt-6 grid gap-4 lg:grid-cols-2" id="decisions"></div>
+        </div>
+
+        <!-- Design system -->
+        <div class="ds mt-20" data-reveal>
+          <h3 class="h3">Design system da proposta</h3>
+          <p class="sub">Os mesmos tokens e componentes usados no protótipo. Contrastes calculados no seu navegador.</p>
+
+          <div class="ds-grid mt-7">
+            <article class="ds-block ds-block--wide"><h4>Cores</h4><div class="swatches" id="swatches"></div></article>
+
+            <article class="ds-block">
+              <h4>Tipografia</h4>
+              <ul class="type-scale">
+                <li><span style="font-size:42px;font-weight:650;letter-spacing:-.025em">R$ 48.250</span><code>Valor · 42/650</code></li>
+                <li><span style="font-size:22px;font-weight:650">Para quem?</span><code>Título · 22/650</code></li>
+                <li><span style="font-size:16px;font-weight:650">Últimas movimentações</span><code>Seção · 16/650</code></li>
+                <li><span style="font-size:14.5px">Operadora Rota Sul</span><code>Corpo · 14,5/400–600</code></li>
+                <li><span style="font-size:12.5px;color:#5a6174">Transferência enviada · 14:28</span><code>Apoio · 12,5/400</code></li>
+                <li><span class="font-mono" style="font-size:13px">d3m0f1c7-…-d3m0</span><code>Geist Mono · chaves e IDs</code></li>
+              </ul>
+              <p class="footnote">Instrument Sans, com algarismos tabulares em valores.</p>
+            </article>
+
+            <article class="ds-block">
+              <h4>Espaçamentos · base 4 px</h4>
+              <ul class="spacing">
+                <li><code>4</code><span style="width:4px"></span></li><li><code>8</code><span style="width:8px"></span></li><li><code>12</code><span style="width:12px"></span></li>
+                <li><code>16</code><span style="width:16px"></span></li><li><code>24</code><span style="width:24px"></span></li><li><code>32</code><span style="width:32px"></span></li><li><code>48</code><span style="width:48px"></span></li>
+              </ul>
+              <h4 class="mt-7">Border radius</h4>
+              <ul class="radii">
+                <li><span style="border-radius:12px"></span><code>12 · campo</code></li>
+                <li><span style="border-radius:18px"></span><code>18 · cartão</code></li>
+                <li><span style="border-radius:24px"></span><code>24 · destaque</code></li>
+                <li><span style="border-radius:99px"></span><code>pill · filtro</code></li>
+              </ul>
+            </article>
+
+            <article class="ds-block">
+              <h4>Elevação</h4>
+              <ul class="elevations">
+                <li><span style="box-shadow:0 0 0 1px #e4e6ee,0 1px 2px rgb(16 19 28/.05)"></span><code>1 · repouso</code></li>
+                <li><span style="box-shadow:0 8px 18px -8px #2436d9"></span><code>2 · ação principal</code></li>
+                <li><span style="box-shadow:0 12px 30px -10px rgb(0 0 0/.5)"></span><code>3 · aviso flutuante</code></li>
+              </ul>
+              <h4 class="mt-7">Iconografia</h4>
+              <p class="footnote !mt-0">Lucide, traço 1,75 · 20 px em controles. Sempre com rótulo ou nome acessível.</p>
+              <div class="icon-set" id="icon-set"></div>
+            </article>
+
+            <article class="ds-block">
+              <h4>Componentes</h4>
+              <div class="pp-app ds-sample" id="ds-components" inert aria-label="Amostras de componentes"></div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 08 · Protótipo -->
+    <section id="prototipo" class="section section--night" aria-labelledby="prototipo-title">
+      <div class="shell">
+        <header class="section-head" data-reveal>
+          <p class="eyebrow"><span>08</span>Interactive Prototype</p>
+          <h2 id="prototipo-title" class="h2">Experimente a proposta.</h2>
+          <p class="lede">Interface funcional em HTML, CSS e JavaScript. Oculte o saldo, copie a chave, filtre o extrato, transfira e provoque erros. Todos os dados são fictícios e nada sai do seu navegador.</p>
+        </header>
+
+        <div class="proto-toolbar" role="group" aria-label="Controles do protótipo">
+          <fieldset class="proto-control proto-control--view">
+            <legend>Visualização</legend>
+            <div class="segmented segmented--night">
+              <button type="button" data-view="phone" aria-pressed="true"><i data-icon="smartphone"></i>Celular</button>
+              <button type="button" data-view="desktop" aria-pressed="false"><i data-icon="monitor"></i>Desktop</button>
+            </div>
+          </fieldset>
+          <fieldset class="proto-control">
+            <legend>Estado da interface</legend>
+            <div class="segmented segmented--night">
+              <button type="button" data-scenario="normal" aria-pressed="true">Normal</button>
+              <button type="button" data-scenario="loading" aria-pressed="false">Loading</button>
+              <button type="button" data-scenario="empty" aria-pressed="false">Vazio</button>
+              <button type="button" data-scenario="error" aria-pressed="false">Erro</button>
+            </div>
+          </fieldset>
+          <fieldset class="proto-control">
+            <legend>Próxima transferência</legend>
+            <div class="segmented segmented--night">
+              <button type="button" data-result="success" aria-pressed="true">Sucesso</button>
+              <button type="button" data-result="failure" aria-pressed="false">Falha</button>
+            </div>
+          </fieldset>
+          <div class="proto-buttons">
+            <button type="button" class="btn btn--night" id="proto-reset"><i data-icon="rotate-ccw"></i>Reiniciar</button>
+            <button type="button" class="btn btn--night" id="proto-expand"><i data-icon="maximize-2"></i>Tela cheia</button>
+          </div>
+        </div>
+
+        <div class="proto" id="proto" data-view="phone">
+          <aside class="proto-panel proto-tasks" aria-labelledby="tasks-title">
+            <h3 id="tasks-title">Roteiro de teste <span id="task-score">0/6</span></h3>
+            <p>As tarefas são marcadas quando você as conclui.</p>
+            <ol id="task-list"></ol>
+          </aside>
+          <div class="proto-stage" id="proto-stage">
+            <div class="fit" id="proto-fit" data-fit="414x868" data-fit-height>
+              <div class="device" id="proto-device"><div class="device-screen" id="proto-screen"><div id="pp-root" class="h-full"></div></div></div>
+            </div>
+          </div>
+          <aside class="proto-panel proto-events" aria-labelledby="events-title">
+            <h3 id="events-title">Eventos de analytics <span class="live">local</span></h3>
+            <p>O que seria instrumentado. Sem valores, nomes ou chave Pix.</p>
+            <ol id="event-log" aria-live="off"><li class="empty">Interaja com o protótipo.</li></ol>
+          </aside>
+        </div>
+      </div>
+      <div class="proto-fullscreen" id="proto-fullscreen" hidden role="dialog" aria-modal="true" aria-label="Protótipo em tela cheia">
+        <div class="proto-fullscreen-bar"><span>Protótipo · dados fictícios</span><button type="button" id="proto-close"><i data-icon="x"></i>Fechar</button></div>
+        <div class="proto-fullscreen-body" id="proto-fullscreen-body"></div>
+      </div>
+    </section>
+
+    <!-- 09 · Métricas -->
+    <section id="metricas" class="section" aria-labelledby="metricas-title">
+      <div class="shell">
+        <header class="section-head" data-reveal>
+          <p class="eyebrow"><span>09</span>Experimentation &amp; Metrics</p>
+          <h2 id="metricas-title" class="h2">A proposta ainda precisa provar que é melhor.</h2>
+          <p class="lede">Nenhum resultado é apresentado aqui. Este é o plano para obtê-los.</p>
+        </header>
+
+        <ol class="phases mt-12" data-reveal>
+          <li><b>Etapa 1</b><strong>Teste moderado</strong><span>5 a 8 pessoas por perfil, com o protótipo e as mesmas tarefas na experiência atual. Foco em compreensão e erros.</span></li>
+          <li><b>Etapa 2</b><strong>Linha de base</strong><span>Instrumentar a experiência em produção por ao menos duas semanas antes de mudar algo.</span></li>
+          <li><b>Etapa 3</b><strong>Experimento A/B</strong><span>Liberação gradual por agência, com métricas de proteção e plano de reversão.</span></li>
+        </ol>
+
+        <div class="card card--lg mt-6" data-reveal>
+          <h3 class="h3">Hipóteses e métricas</h3>
+          <table class="data-table data-table--stack mt-5">
+            <thead><tr><th scope="col">Hipótese</th><th scope="col">Métrica</th><th scope="col">Como medir</th><th scope="col">Evento do protótipo</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">A nova hierarquia facilita a consulta financeira</th><td data-label="Métrica">Tempo para localizar o saldo e acerto na leitura</td><td data-label="Como medir">Teste de 5 segundos e tarefa cronometrada</td><td data-label="Evento"><code>passpay_opened</code></td></tr>
+              <tr><th scope="row">Ações rápidas melhoram a navegação</th><td data-label="Métrica">Tempo para iniciar uma transferência</td><td data-label="Como medir">Da abertura do PassPay ao início do fluxo</td><td data-label="Evento"><code>transfer_started</code></td></tr>
+              <tr><th scope="row">Melhor apresentação do Pix facilita recebimentos</th><td data-label="Métrica">Taxa de utilização da ação de copiar ou compartilhar</td><td data-label="Como medir">Sessões com o evento ÷ sessões no PassPay</td><td data-label="Evento"><code>pix_key_copied</code></td></tr>
+              <tr><th scope="row">Histórico mais claro facilita a conferência</th><td data-label="Métrica">Taxa de sucesso na tarefa de localizar um lançamento</td><td data-label="Como medir">Teste moderado; aberturas de detalhe por busca</td><td data-label="Evento"><code>transaction_detail_opened</code></td></tr>
+              <tr><th scope="row">Revisão com saldo resultante reduz erros</th><td data-label="Métrica">Conclusão do fluxo e correções antes de confirmar</td><td data-label="Como medir">Funil iniciado → revisado → confirmado → concluído</td><td data-label="Evento"><code>transfer_reviewed</code></td></tr>
+              <tr><th scope="row">Estados explícitos reduzem insegurança em falhas</th><td data-label="Métrica">Recuperação após erro e contatos ao suporte</td><td data-label="Como medir">Nova tentativa na mesma sessão; motivos de chamado</td><td data-label="Evento"><code>error_retry_tapped</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="mt-6 grid gap-5 lg:grid-cols-12">
+          <article class="card card--lg lg:col-span-7" data-reveal>
+            <span class="source-tag source-tag--hypo">Experimento proposto</span>
+            <h3 class="h3 mt-3">A/B: experiência atual × proposta</h3>
+            <p class="mt-3 text-ink-2"><strong>Hipótese:</strong> ao destacar o disponível, manter “Transferir” acessível e mostrar a consequência antes da confirmação, mais transferências iniciadas serão concluídas com sucesso, sem aumento de erros.</p>
+            <div class="ab mt-6">
+              <div><b>A · Controle</b><p>Experiência hoje em produção. É preciso confirmar com o time qual das telas analisadas corresponde a ela.</p></div>
+              <div class="is-test"><b>B · Experimental</b><p>Proposta deste estudo, com as mesmas funcionalidades e regras de negócio.</p></div>
+            </div>
+            <dl class="spec mt-6">
+              <div><dt>Métrica primária</dt><dd>Taxa de conclusão de transferência: fluxos concluídos com sucesso ÷ fluxos iniciados.</dd></div>
+              <div><dt>Métricas secundárias</dt><dd>Tempo até iniciar a transferência; uso da cópia da chave Pix; abertura de detalhes; contatos ao suporte sobre saldo ou extrato.</dd></div>
+              <div><dt>Métricas de proteção</dt><dd>Falhas e estornos, relatos de destino errado, travamentos e tempo de carregamento.</dd></div>
+              <div><dt>Alocação</dt><dd>50/50 aleatória por agência, para que colegas não vejam versões diferentes.</dd></div>
+              <div><dt>Duração</dt><dd>Até atingir a amostra calculada e no mínimo duas semanas completas.</dd></div>
+              <div><dt>Critério de sucesso</dt><dd>Ganho na métrica primária com intervalo de confiança de 95% acima de zero e nenhuma métrica de proteção piorando além da margem acordada antes do início.</dd></div>
+            </dl>
+          </article>
+
+          <article class="card card--lg lg:col-span-5" data-reveal>
+            <h3 class="h3">Quantas sessões seriam necessárias?</h3>
+            <p class="sub">Calculadora para comparar duas proporções (bicaudal). Os valores iniciais são exemplos, não dados do PassPay.</p>
+            <form class="calc mt-6" id="calc">
+              <label>Taxa atual (%)<input type="number" name="base" min="1" max="98" step="1" value="70" inputmode="numeric"></label>
+              <label>Menor ganho relevante (p.p.)<input type="number" name="mde" min="0.5" max="30" step="0.5" value="5" inputmode="decimal"></label>
+              <label>Fluxos por agência no período<input type="number" name="cluster" min="1" max="500" step="1" value="10" inputmode="numeric"></label>
+              <label>Correlação intra-agência (ICC)<input type="number" name="icc" min="0" max="0.5" step="0.01" value="0.05" inputmode="decimal"></label>
+              <output id="calc-out" aria-live="polite"></output>
+            </form>
+            <p class="footnote">Poder de 80% e α de 5%. O efeito de desenho, 1 + (m − 1) × ICC, corrige a aleatorização por agência. Se a base for pequena, priorize testes moderados e análise antes/depois com cautela.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10 · Técnica -->
+    <section id="tecnica" class="section section--alt" aria-labelledby="tecnica-title">
+      <div class="shell">
+        <header class="section-head" data-reveal>
+          <p class="eyebrow"><span>10</span>Technical Implementation</p>
+          <h2 id="tecnica-title" class="h2">Como levar a proposta para React Native.</h2>
+          <p class="lede">O protótipo desta página é HTML, CSS e JavaScript. O que segue é um plano de implementação, com trechos ilustrativos e endpoints hipotéticos.</p>
+        </header>
+
+        <div class="tech mt-12" data-reveal>
+          <div class="tech-tabs" role="tablist" aria-label="Temas técnicos" id="tech-tabs">
+            <button type="button" role="tab" aria-selected="true" aria-controls="t-components" id="tt-components"><i data-icon="layers"></i>Componentes</button>
+            <button type="button" role="tab" aria-selected="false" aria-controls="t-tokens" id="tt-tokens" tabindex="-1"><i data-icon="list"></i>Design system</button>
+            <button type="button" role="tab" aria-selected="false" aria-controls="t-state" id="tt-state" tabindex="-1"><i data-icon="arrow-up-down"></i>Estado</button>
+            <button type="button" role="tab" aria-selected="false" aria-controls="t-api" id="tt-api" tabindex="-1"><i data-icon="send"></i>APIs</button>
+            <button type="button" role="tab" aria-selected="false" aria-controls="t-async" id="tt-async" tabindex="-1"><i data-icon="loader-circle"></i>Assíncrono</button>
+            <button type="button" role="tab" aria-selected="false" aria-controls="t-tests" id="tt-tests" tabindex="-1"><i data-icon="shield-check"></i>Testes</button>
+            <button type="button" role="tab" aria-selected="false" aria-controls="t-analytics" id="tt-analytics" tabindex="-1"><i data-icon="search"></i>Analytics</button>
+          </div>
+
+          <div class="tech-panel" role="tabpanel" id="t-components" aria-labelledby="tt-components">
+            <div class="tech-text">
+              <h3>Organização por funcionalidade</h3>
+              <p>A tela compõe blocos sem regra de negócio; cada bloco busca o próprio estado por hooks. Primitivos do design system não conhecem “saldo” nem “Pix”.</p>
+              <ul><li>Listas longas com <code>FlatList</code>/<code>SectionList</code> e paginação por cursor.</li><li>Áreas seguras e alvos de toque ≥ 44 pt.</li><li>Fonte ampliada testada nos componentes de valor.</li></ul>
+            </div>
+<pre><code>src/
+├─ design-system/
+│  ├─ tokens.ts
+│  └─ components/    Button · Chip · Card · Skeleton · Sheet
+├─ features/passpay/
+│  ├─ screens/       Home · Statement · Receive · Transfer
+│  ├─ components/
+│  │  ├─ BalanceCard.tsx
+│  │  ├─ QuickActions.tsx
+│  │  ├─ PixKeyCard.tsx
+│  │  └─ TransactionRow.tsx
+│  ├─ hooks/         useBalance · useTransactions · useTransfer
+│  ├─ api/           client.ts · schemas.ts
+│  └─ analytics.ts
+└─ shared/           money.ts · date.ts · a11y.ts</code></pre>
+          </div>
+
+          <div class="tech-panel" role="tabpanel" id="t-tokens" aria-labelledby="tt-tokens" hidden>
+            <div class="tech-text">
+              <h3>Tokens semânticos</h3>
+              <p>Componentes consomem intenção (<code>text.muted</code>, <code>money.incoming</code>), nunca hexadecimais. Isso resolve na origem as inconsistências de contraste e cor observadas.</p>
+              <ul><li>Um teste automatizado reprova pares de texto e fundo abaixo de 4,5:1.</li><li>Nomes iguais no Figma e no código.</li></ul>
+            </div>
+<pre><code>export const color = {
+  bg:      { app: '#F3F4F8', surface: '#FFFFFF', hero: '#10153A' },
+  text:    { primary: '#10131C', muted: '#5A6174', onHero: '#FFFFFF' },
+  action:  { primary: '#2436D9', soft: '#ECEEFD' },
+  money:   { incoming: '#0B7342', outgoing: '#10131C' },
+  status:  { pending: '#855400', failed: '#A9231C' },
+} as const;
+
+export const space  = { xs: 4, sm: 8, md: 12, lg: 16, xl: 24, xxl: 32 } as const;
+export const radius = { field: 12, card: 18, hero: 24, pill: 999 } as const;</code></pre>
+          </div>
+
+          <div class="tech-panel" role="tabpanel" id="t-state" aria-labelledby="tt-state" hidden>
+            <div class="tech-text">
+              <h3>Servidor é fonte da verdade</h3>
+              <p>Saldo e extrato ficam no cache do TanStack Query. Preferências de interface ficam em um store pequeno (Zustand). O formulário de transferência é local ao fluxo.</p>
+              <ul><li>O saldo nunca é calculado no cliente após transferir: o cache é invalidado.</li><li>Ocultar valores persiste no aparelho.</li><li>Sem atualização otimista em operações que movem dinheiro.</li></ul>
+            </div>
+<pre><code>export const usePrivacy = create&lt;Privacy&gt;()(
+  persist(
+    (set) =&gt; ({ hidden: false, toggle: () =&gt; set((s) =&gt; ({ hidden: !s.hidden })) }),
+    { name: 'passpay.privacy', storage: createJSONStorage(() =&gt; AsyncStorage) },
+  ),
+);
+
+export const useBalance = () =&gt;
+  useQuery({
+    queryKey: ['passpay', 'balance'],
+    queryFn: api.getBalance,
+    staleTime: 15_000,
+    refetchOnMount: 'always',
+  });</code></pre>
+          </div>
+
+          <div class="tech-panel" role="tabpanel" id="t-api" aria-labelledby="tt-api" hidden>
+            <div class="tech-text">
+              <h3>Contratos hipotéticos</h3>
+              <p>Valores em centavos inteiros, respostas validadas na borda e chave de idempotência em toda transferência, para que repetir uma tentativa não duplique o pagamento.</p>
+              <ul><li><code>GET /balance</code>, <code>GET /transactions?cursor=</code></li><li><code>GET /receivables</code>, <code>POST /transfers</code></li><li>Autenticação e confirmação seguem a política de segurança do produto.</li></ul>
+            </div>
+<pre><code>const Transaction = z.object({
+  id: z.string(),
+  type: z.enum(['pix_in', 'pix_out', 'transfer_out', 'refund']),
+  counterparty: z.string().nullable(),   // sem nome, o tipo vira o título
+  amountCents: z.number().int(),
+  status: z.enum(['pending', 'completed', 'failed']),
+  createdAt: z.string().datetime({ offset: true }),
+});
+
+export function useTransfer() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    // a mesma chave é reutilizada nas novas tentativas desta intenção
+    mutationFn: ({ idempotencyKey, ...body }: TransferInput) =&gt;
+      api.post('/transfers', body, { headers: { 'Idempotency-Key': idempotencyKey } }),
+    onSettled: () =&gt; queryClient.invalidateQueries({ queryKey: ['passpay'] }),
+  });
+}</code></pre>
+          </div>
+
+          <div class="tech-panel" role="tabpanel" id="t-async" aria-labelledby="tt-async" hidden>
+            <div class="tech-text">
+              <h3>Quatro estados, sempre</h3>
+              <p>Carregando, erro, vazio e conteúdo são tratados de forma explícita. Em uma transferência há um quinto: <strong>resultado desconhecido</strong>.</p>
+              <ul><li>Esqueletos com a forma do conteúdo.</li><li>Erro não vira zero.</li><li>Após timeout, consultar a situação antes de oferecer nova tentativa.</li></ul>
+            </div>
+<pre><code>function BalanceSection() {
+  const { data, isPending, isError, refetch } = useBalance();
+
+  if (isPending) return &lt;BalanceSkeleton /&gt;;
+  if (isError &amp;&amp; !data) return &lt;BalanceError onRetry={refetch} /&gt;;
+
+  return &lt;BalanceCard balance={data} stale={isError} /&gt;; // avisa se desatualizado
+}
+
+type TransferResult =
+  | { status: 'success'; id: string }
+  | { status: 'failed'; reason: string }
+  | { status: 'unknown'; idempotencyKey: string }; // consultar, não reenviar</code></pre>
+          </div>
+
+          <div class="tech-panel" role="tabpanel" id="t-tests" aria-labelledby="tt-tests" hidden>
+            <div class="tech-text">
+              <h3>Proporção ao risco</h3>
+              <ul><li><strong>Unitários (Jest):</strong> dinheiro, datas, filtros e validações.</li><li><strong>Componentes (React Native Testing Library):</strong> estados, privacidade e acessibilidade.</li><li><strong>Contrato:</strong> esquemas contra a API.</li><li><strong>E2E (Maestro):</strong> transferir, falhar e se recuperar.</li><li><strong>Manual:</strong> VoiceOver, TalkBack e fonte ampliada.</li></ul>
+            </div>
+<pre><code>it('não expõe o saldo quando os valores estão ocultos', () =&gt; {
+  render(&lt;BalanceCard balance={{ availableCents: 4825090 }} /&gt;);
+
+  fireEvent.press(screen.getByRole('button', { name: 'Ocultar valores' }));
+
+  expect(screen.queryByText(/48\.250/)).toBeNull();
+  expect(screen.getByRole('button', { name: 'Mostrar valores' })).toBeTruthy();
+});</code></pre>
+          </div>
+
+          <div class="tech-panel" role="tabpanel" id="t-analytics" aria-labelledby="tt-analytics" hidden>
+            <div class="tech-text">
+              <h3>Eventos tipados e sem dados sensíveis</h3>
+              <p>O catálogo é um tipo: um evento inexistente ou uma propriedade proibida não compila. Valores, nomes, chaves e identificadores ficam fora.</p>
+              <ul><li>Mesmos nomes do log do protótipo.</li><li>Versão do experimento anexada automaticamente.</li><li>Eventos de resultado confirmados também pelo servidor.</li></ul>
+            </div>
+<pre><code>type Events = {
+  balance_visibility_toggled: { hidden: boolean };
+  pix_key_copied:             { origin: 'home' | 'receive' | 'empty_state' };
+  transfer_started:           { origin: 'quick_actions' | 'sticky_bar' | 'accounts' };
+  transfer_failed:            { reason: 'destination_timeout' | 'network' | 'unknown' };
+};
+
+export function track&lt;E extends keyof Events&gt;(event: E, props: Events[E]) {
+  analytics.capture(event, { ...props, variant: experiment.variant });
+}</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11 · Conclusão -->
+    <section id="conclusao" class="section" aria-labelledby="conclusao-title">
+      <div class="shell">
+        <p class="eyebrow" data-reveal><span>11</span>Final Thoughts</p>
+        <h2 id="conclusao-title" class="sr-only">Reflexão final</h2>
+        <blockquote class="quote" data-reveal>
+          <p>“Uma boa experiência financeira não é aquela que apresenta mais informações, mas aquela que ajuda o usuário a tomar decisões com <em>clareza</em> e <em>confiança</em>.”</p>
+        </blockquote>
+
+        <div class="mt-16 grid gap-5 lg:grid-cols-2">
+          <article class="card card--lg" data-reveal>
+            <h3 class="h3">Principais aprendizados</h3>
+            <ul class="check-list">
+              <li>As duas telas têm acertos complementares: a A fixa a ação principal; a B organiza o foco e antecipa o histórico.</li>
+              <li>Parte dos problemas é mensurável sem pesquisa: contraste, texto cortado e altura ocupada.</li>
+              <li>Em finanças, rótulo, estado e cor carregam significado; ambiguidade custa confiança.</li>
+              <li>As melhorias de maior índice são pequenas e podem preceder o redesenho.</li>
+            </ul>
+          </article>
+          <article class="card card--lg" data-reveal>
+            <h3 class="h3">Oportunidades e próximos passos</h3>
+            <ul class="check-list">
+              <li>Entrevistar agentes e responsáveis financeiros para testar H1–H6.</li>
+              <li>Confirmar dados disponíveis na API: contraparte, previsão e situação.</li>
+              <li>Mapear fluxos não visíveis: transferência, segurança, limites e comprovantes.</li>
+              <li>Corrigir contraste e selo cortado enquanto a pesquisa acontece.</li>
+              <li>Estudar, com o time, a relação entre PassPay, vendas da plataforma e Kevinho.</li>
+            </ul>
+          </article>
+        </div>
+
+        <aside class="transparency mt-5" data-reveal>
+          <i data-icon="info"></i>
+          <div>
+            <h3>Nota de transparência</h3>
+            <p>“Este é um estudo independente, desenvolvido a partir de referências visuais disponibilizadas durante o processo seletivo. As hipóteses apresentadas não foram validadas com usuários reais e a proposta não representa uma implementação oficial da PassHub.”</p>
+          </div>
+        </aside>
+
+        <div class="mt-14 flex flex-wrap justify-center gap-3">
+          <a href="#prototipo" class="btn btn--primary">Voltar ao protótipo <i data-icon="arrow-up"></i></a>
+          <a href="#topo" class="btn btn--ghost">Ir para o início</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-line py-10">
+    <div class="shell flex flex-wrap justify-between gap-4 text-sm text-muted">
+      <p>Estudo independente · Product Design &amp; Engineering · 2026</p>
+      <p>PassHub e PassPay pertencem aos seus titulares. Dados exibidos são fictícios. Ícones: Lucide.</p>
+    </div>
+  </footer>
+
+  <script src="js/icons.js" defer></script>
+  <script src="js/content.js" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/screens.js" defer></script>
+  <script src="js/prototype.js" defer></script>
+  <script src="js/interactions.js" defer></script>
+  <script src="js/main.js" defer></script>
+</body>
+</html>
