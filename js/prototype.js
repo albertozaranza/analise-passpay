@@ -1,7 +1,7 @@
 /*
  * Protótipo PassPay — JavaScript puro.
  * Estado único → render do ecrã atual → delegação de eventos por [data-action].
- * Nenhum dado sai do navegador; a "analytics" é apenas um log local.
+ * O log de eventos é local; só vai ao GA4 se o visitante aceitar (js/analytics.js).
  */
 window.PP = window.PP || {};
 

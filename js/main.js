@@ -98,6 +98,7 @@
   }
 
   function onTrack(name, props) {
+    window.PPAnalytics?.track(name, props);
     startedAt = startedAt || performance.now();
     const seconds = ((performance.now() - startedAt) / 1000).toFixed(1).replace('.', ',');
     $('.empty', log)?.remove();

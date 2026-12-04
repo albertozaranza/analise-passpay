@@ -57,7 +57,7 @@ assets/               Fontes locais, favicon e imagem de compartilhamento
 
 - As capturas originais **não fazem parte do repositório**. As telas foram redesenhadas com valores, chave Pix e avatar fictícios.
 - Se guardar as originais por perto, use a pasta `_referencias/`, ignorada pelo Git.
-- O protótipo não faz requisições nem envia analytics; o log de eventos existe só na página.
+- O site usa Google Analytics 4 (Consent Mode, IP anonimizado, sem sinais de publicidade) e **só carrega após o aceite** no banner. O Measurement ID fica em `js/analytics.js`.
 
 ## Créditos
 

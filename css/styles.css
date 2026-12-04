@@ -429,3 +429,10 @@
   *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
   .js [data-reveal] { opacity: 1; transform: none; }
 }
+
+/* Banner de consentimento (analytics) */
+.consent { position: fixed; inset: auto 16px 16px; z-index: 90; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; max-width: 640px; margin-inline: auto; padding: 14px 16px; border: 1px solid var(--color-line-2); border-radius: 14px; background: #fff; box-shadow: 0 8px 30px rgb(0 0 0 / 0.12); font-size: 14px; color: var(--color-ink-2); }
+.consent p { flex: 1 1 280px; margin: 0; }
+.consent div { display: flex; gap: 8px; }
+.consent button { min-height: 40px; padding: 0 16px; border: 1px solid var(--color-line-2); border-radius: 99px; font-weight: 550; cursor: pointer; background: #fff; color: var(--color-ink); }
+.consent button[data-c="yes"] { background: var(--color-ink); border-color: var(--color-ink); color: #fff; }
